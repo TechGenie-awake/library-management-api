@@ -9,22 +9,59 @@ export class BookService {
   }
 
   async createBook(bookData: IBook) {
+    if (bookData.availableCopies > bookData.totalCopies) {
+      throw new Error('Available copies cannot exceed total copies');
+    }
     return await this.bookRepository.create(bookData);
   }
 
-  async getAllBooks() {
-    return await this.bookRepository.findAll();
+  async getAllBooks(query: {
+    page?: string;
+    limit?: string;
+    search?: string;
+    genre?: string;
+    sortBy?: string;
+    order?: 'asc' | 'desc';
+  }) {
+    const options = {
+      page: query.page ? parseInt(query.page) : 1,
+      limit: query.limit ? parseInt(query.limit) : 10,
+      search: query.search,
+      genre: query.genre,
+      sortBy: query.sortBy || 'createdAt',
+      order: query.order || 'desc' as 'asc' | 'desc'
+    };
+
+    return await this.bookRepository.findAll(options);
   }
 
   async getBookById(id: string) {
-    return await this.bookRepository.findById(id);
+    const book = await this.bookRepository.findById(id);
+    if (!book) {
+      throw new Error('Book not found');
+    }
+    return book;
   }
 
   async updateBook(id: string, bookData: Partial<IBook>) {
-    return await this.bookRepository.update(id, bookData);
+    if (bookData.availableCopies && bookData.totalCopies) {
+      if (bookData.availableCopies > bookData.totalCopies) {
+        throw new Error('Available copies cannot exceed total copies');
+      }
+    }
+    
+    const book = await this.bookRepository.update(id, bookData);
+    if (!book) {
+      throw new Error('Book not found');
+    }
+    return book;
   }
 
   async deleteBook(id: string) {
-    return await this.bookRepository.delete(id);
+    const book = await this.bookRepository.delete(id);
+    if (!book) {
+      throw new Error('Book not found');
+    }
+    return book;
   }
 }
