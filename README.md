@@ -5,18 +5,18 @@ A RESTful API for managing library books built with TypeScript, Express, and Mon
 ## Features
 
 ### Core CRUD Operations
-- ✅ Create new books
-- ✅ Get all books / Get single book
-- ✅ Update book details
-- ✅ Delete books
+- Create new books
+- Get all books / Get single book
+- Update book details
+- Delete books
 
 ### Extra Features
-- ✅ **Pagination** - Control number of results per page
-- ✅ **Search** - Search books by title or author
-- ✅ **Filter** - Filter books by genre
-- ✅ **Sort** - Sort by title, author, or published year
-- ✅ **Validation** - Input validation and error handling
-- ✅ **Clean OOP Structure** - Repository → Service → Controller pattern
+- **Pagination** - Control number of results per page
+- **Search** - Search books by title or author
+- **Filter** - Filter books by genre
+- **Sort** - Sort by title, author, or published year
+- **Validation** - Input validation and error handling
+- **Clean OOP Structure** - Repository → Service → Controller pattern
 
 ## Tech Stack
 
@@ -24,7 +24,6 @@ A RESTful API for managing library books built with TypeScript, Express, and Mon
 - **Express.js** - Web framework
 - **TypeScript** - Type safety
 - **MongoDB** - Database
-- **Mongoose** - ODM
 
 ## Project Structure
 ```
@@ -131,22 +130,12 @@ GET /api/books?sortBy=publishedYear&order=desc
 GET /api/books?page=1&limit=5&genre=Fiction&sortBy=title&order=asc
 ```
 
-## OOP Architecture
+### OOP Architecture
 
-### Repository Layer
-Handles all database operations (CRUD, queries)
+- **Repository Layer** : Handles all database operations (CRUD, queries)
+- **Service Layer** : Contains business logic and validation rules
 
-### Service Layer
-Contains business logic and validation rules
-
-### Controller Layer
-Handles HTTP requests/responses and calls service methods
-
-This separation ensures:
-- Clean code organization
-- Easy testing
-- Maintainability
-- Single Responsibility Principle
+- **Controller Layer** : Handles HTTP requests/responses and calls service methods
 
 ## Scripts
 
@@ -156,4 +145,4 @@ This separation ensures:
 
 ## Author
 
-[Your Name]
+Gayatri Jaiswal
